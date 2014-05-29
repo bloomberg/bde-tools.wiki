@@ -147,10 +147,12 @@ contributes. In order, the five fields are:
 
 5. The value contributed by the raw option. This may be empty.
 
-For example, here is a rule that sets the variable `EXC_CXXFLAGS`.
-...
+For example, here is a rule that sets the variable `EXC_CXXFLAGS`:
+
+```
 !! unix-SunOS-*-*-cc  exc  EXC_CXXFLAGS = -features=except
-...
+```
+
 The `!!` command states that the value should completely override any existing
 values for the `EXC_CXXFLAGS`, but only if the OS type is `unix`, the platform
 is `SunOS`, the compiler is cc, and if an exception-enabled build was requested
