@@ -7,13 +7,13 @@ including:
 * waf-based build tool
 * bde_verify
 
-## Waf-based Build tool
+## Waf-Based Build tool
 
-This build tool integrates a custom plugin with
-[waf](https://code.google.com/p/waf/) to support building BDE-style
-repositories (including the open source BDE libraries hosted on github). The
-tool support all of the vanilla waf commands and options, as well as additional
-configuration and build options for working with BDE-style repositories.
+This build tool builds on top of [waf](https://code.google.com/p/waf/) to
+support building BDE-style repositories (including the open source BDE
+libraries hosted on github).
+
+For more details, please see the [BDE Waf Build Wiki](wiki/Waf-Build)
 
 ## bde_verify
 

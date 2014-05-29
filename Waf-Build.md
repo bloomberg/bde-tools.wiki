@@ -1,0 +1,309 @@
+#Introduction
+
+The waf-based build tool supports building BDE-style repositories, including
+building the package and package-group level libraries, and building and
+running the test drivers.
+
+The build tool is built on top of [waf](https://code.google.com/p/waf/) and
+support all of the vanilla waf commands and options, as well as additional
+configuration and build options for working with BDE-style repositories.
+
+For the sake of brevity, BDE's waf-based build tool will be here on referred
+simply as waf.
+
+#Prerequisites
+
+For a repository to be usable with waf:
+
+* The repository must be a conforming
+  [BDE-style repository](wiki/BDE-Style-Repository).
+
+* A copy of `bde-tools/extras/wscript` must be located at the root directory of
+  the repository.
+
+* `bde-tools/bin/waf` should be the first waf command found in the `PATH`
+  environment variable.
+
+#Supported Platform and Compilers
+
+| OS      | Compilers                                                  |
+|---------+------------------------------------------------------------|
+| Linux   | gcc 4.1+, clang 3.x                                        |
+| Darwin  | gcc 4.1+, clang 3.x                                        |
+| Windows | Visual Studio 2008, Visual Studio 2010, Visual Studio 2012 |
+| Solaris | gcc 4.1+, Sun Studio 11, Sun Studio 12                     |
+| AIX     | gcc 4.1+, Xlc 9, Xlc 10, Xlc 11                            |
+
+#Quick Start
+
+The following steps can be used to build package and package group libraries,
+but not test drivers:
+
+...
+ $ waf configure
+ $ waf build
+..
+
+To also build the test drivers, use:
+
+...
+ $ waf build --test build
+...
+
+To build and run the test drivers, use:
+
+...
+ $ waf build --test run
+...
+
+#Waf Commands
+
+Waf commands can be invoked by running:
+
+...
+ $ waf command [options]
+...
+
+Waf provides the following commands, which correspond to popular Makefile
+targets in open source projects:
+
+* build - build the libraries in the repository, including potentially building
+  and running the test drivers
+
+* configure - configure the repository for building and installation, this
+  command needs to be run only once per build configuration
+
+* install - copy the libraries files, public header files, and the generated
+  pkg-config files into the installation destination directory.
+
+* clean - remove build artifacts but keep the configuration cache.
+
+* distclean - remove build artifacts and the configuration cache.
+
+You can view the list of options available for each command by running:
+...
+ $ waf --help
+...
+
+##Configure Command
+
+The first step in building a BDE-Style repository is to use waf to prepares the
+ repository for building with a specified build configuration using the
+ "configure" command.  This command reads the BDE metadata files to determine
+ the source files to build, and the appropriate compiler and linker flags to
+ use. This information is cached, so the command only needs to be invoked once
+ per build configuration.
+
+```Shell
+waf configure [-t=(UFID)] [--build-type=(debug|release)] [--abi-bits=(32|64)] [--library-type=(static|shared)]
+              [--assert-level=(none|safe|safe2)] [--out=<output directory>] [--prefix=<install prefix>]
+```
+
+Optional parameters:
+
+* `-t`
+    Specify the build option using the [UFID](wiki/BDE-Style-Repository.md#UFID)
+
+* `--build-type` or `-b`
+
+    choices: `debug` (default), `release`
+
+    Control whether the debug build configuration (`debug`, the default) or the
+    release build configuration (`release`) will be used.  Debug builds are
+    unoptimizThe install command copies the library files and pkg-config files created by
+the build command, along with relevant header files, into the install directory.
+The install directory can be specified during the configuration phase by
+setting the `PREFIX` environment variable or the `--prefix` option.
+If both options are specified, `--prefix` takes precedence.
+
+The following directory structure will be created in the install directory:
+```
+<destination dir>
+ |
+ |--include
+      |
+      |--<all header files>
+ |--lib
+      |
+      |--<all package group libraries>
+      |
+      |--pkgconfig
+          |
+          |--<.pc files for each lib>
+```ed and include debugging symbols in the resulting binaries.
+    Release builds are optimized and do not include debugging symbols.
+
+* `--abi-bits` or `-a`
+
+    choices: `32` (default), `64`
+
+    Control whether the build system produces 32-bit x86 (`32`) or 64-bit x86_64
+    (`64`) object files and libraries.
+
+* `--library-type`
+
+    choices: `static` (default), `shared`
+
+    Control whether the build system produces static libraries (`.a` files) or
+    shared libraries (`.so` files).  Note that shared library builds are
+    currently not supported on windows.
+
+
+* `--assert-level`
+
+    choices: `none` (default), `safe`, `safe2`
+
+    Control the level of "Safe mode" builds. "Safe mode" enables additional
+    debugging code in the libraries. See the component level documentation in
+    `bsls_assert.h` for more details on Safe mode.
+
+* `--out` or `-o`
+
+    Specify the output directory that will contain the build artifacts and the
+    configure cache. The default value is 'build'.
+
+* `--prefix`
+
+    Set the installation prefix.
+
+There are two ways to specify the build configuration:
+* Specify the [UFID](wiki/BDE-Style-Repository.md#UFID) using the `-t` option.
+
+* Using the qualified build options, such as `--abi-bits`, `--build-type`,
+  `--library-type`. The configuration command will convert these options into a
+  UFID value.
+
+If both the UFID (using the `-t` option) and some of the qualified build
+options are specified, the UFID will take precedence.  Note that the universe
+of possible build configurations that can be specified using the UFID is
+greater than that of qualified build options.  For example, debug and optimized
+build can both be enabled using the UFID `dbg_opt`.  However, this can not be
+done using the qualified build options, because `--build-type` can be set to
+either `debug` or `release` (equivalent to optimized), but not both.  This
+restriction is intentional -- the qualified build options are intended to cover
+the most frequently used build configurations (especially those used by
+application developers), but not the exhaustive set of build configurations.
+
+Environment variables can be used to argument the behavior of the configure
+command.  By default, the configure command tries to determine a suitable C and
+C++ compiler from the `PATH` environment variable.  You can specify an explicit
+C compiler using the CC environment variable, and you can specify an explicit
+C++ compiler using the CXX environment variable. Other environment variables
+can be used to add additional preprocessor flags, compiler flags, linker flags,
+and the installation prefix. Here is a complete list of environment variables
+affecting the configure command:
+
+* CFLAGS
+  Selects compilation options for when the C compiler is used, e.g. "-Wall".
+
+* CXXFLAGS
+  Selects compilation options for when the C++ compiler is used, e.g. "-Wall".
+
+* CPPFLAGS
+  Selects C preprocessor options, e.g. "-DFOO=bar"
+
+* LINKFLAGS
+  Extra linker options, e.g. "-L/usr/local -lsome-library"
+
+* CC
+  The C compiler that will be used instead of the platform default. Example CC=/usr/bin/gcc-4.8.1
+
+* CXX
+  The C++ compiler that will be used instead of the platform default. Example CXX=/usr/bin/g++-4.8.1
+
+* PREFIX
+  The default installation prefix to be used, if no --prefix option is given.
+
+Successful execution of the configure command creates a build output
+subdirectory, named 'build' by default (can be set using the `-o` option), that
+will contain any future build artifacts.
+
+##Build Command
+
+Once the repository has been configured, it can be built using the the build command:
+
+```Shell
+waf build [--targets=<list of targets>] [-j <number of jobs>] [--test=(none|build|run)]
+          [--test-v=<test driver verbosity level>] [--test-timeout=<test driver timeout>]
+          [--show-test-out]
+```
+
+Optional parameters:
+
+* `--targets`
+
+    Restrict the list of build targets. By default, the build command will
+    build all targets. You can use `python waf list` to get a list of available
+    targets. Multiple targets can be specified via a comma-delimited list.
+    For example, ```python waf build --target bsls,bslstl``` builds
+    only the 'bsls' and 'bslstl' packages (and their dependencies).
+
+* `-j`
+
+    Set the number of parallel jobs. By default, this is set to the number of
+    cores available on the system.
+
+
+* `--test`
+
+    choices: `none` (default), `build`, `run`
+
+    Control whether to build and run test drivers. Test drivers will not be
+    built if the value is `none`; they will be only  built if the value is
+    `build`; they will be built and run if the value is `run`.
+
+* `--test-v`
+
+    Set the verbosity level of the test output. The default value is 0.
+
+* `--test-timeout`
+
+    Set the timeout for running each test driver in seconds. The default value is 200 seconds.
+
+* `--show-test-out`
+
+    Shows the output of all test drivers. By default, only the output of failed
+    tests is shown.
+
+###Build Output
+
+The build process will create a number of subdirectories under the build output directory:
+
+* `build/c4che`: This directory contains the cached build settings used by waf.
+* `build/groups`: This directory contains the built object files and library
+                  files.  The relative path to the build output directory of
+                  each output file (source file or library file) is the same as
+                  the relative path of the source file or directory from
+                  which the output file is built.
+* `build/vc`: This directory contains a pkgconfig file for each package group library.
+
+
+##Install Command
+
+Once the repository has been built, it can be installed using the install command:
+
+```shell
+waf install
+```
+
+The install command copies the library files and pkg-config files created by
+the build command, along with relevant header files, into the install directory.
+The install directory can be specified during the configuration phase by
+setting the `PREFIX` environment variable or the `--prefix` option.
+If both options are specified, `--prefix` takes precedence.
+
+The following directory structure will be created in the install directory:
+```
+<destination dir>
+ |
+ |--include
+      |
+      |--<all header files>
+ |--lib
+      |
+      |--<all package group libraries>
+      |
+      |--pkgconfig
+          |
+          |--<.pc files for each lib>
+```

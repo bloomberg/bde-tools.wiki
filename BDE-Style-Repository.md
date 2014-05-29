@@ -1,0 +1,304 @@
+#Introduction
+
+For a repository to be a BDE-Style repository, it must have the following
+characteristics:
+
+* __Must__ follow the
+  [BDE Physical Code Organization Guidelines](https://github.com/bloomberg/bde/wiki/physical-code-organization#physical-code-organization). This
+  also briefly summarized in the BDE Physical Code Organization section below.
+
+* __Must__ provide 2 metadata files, `mem` and `dep`, to define the members and
+  dependencies of each package group or package respectively.
+
+* Can __optionally__ provide 3 metadata files, `opts`, `defs`, and `cap`, to
+  define the build options, external build definitions, and build capabilities
+  of each package group or package respectively.
+
+#BDE Physical Code Organization
+
+The source code must be organized into 3 hierarchical level of aggregation (in
+order from the smallest and largest): components, packages, and package groups.
+
+A component comprises a header (.h) file, its implementation (.cpp) file, and
+an associated test driver (.t.cpp) file.  A package comprises a set of
+components.  A package group comprises a set of packages.
+
+A package group is a directory physically located at the path
+`<repo_root>/groups/<package_group_name>`.  The package group directory
+contains packages as sub-directories.
+
+A package is a directory physically located at the path
+`<repo_root>/groups/<package_group_name>/<package_name>`. The package directory
+contains source files associated with its components.
+
+For example, suppose that we have a BDE-style repository containing two package
+groups, `gr1` and `gr2`.  `gr1` contains 2 packages `gr1p1` and `gr1p2`, and
+`gr2` contains 1 package `gr2p1`.  `gr1p1` contains 2 components `gr1p1_a` and
+`gr1p1_b`; `gr1p2` contains 1 component `gr1p2_a`; `gr2p1` contains 1 component
+`gr2p1_a`.  The repository should have the following files and directory
+structures:
+
+...
+ |--groups
+    |--gr1
+    |  |--gr1p1
+    |  |  |--gr1p1_a.h
+    |  |  |--gr1p1_a.cpp
+    |  |  |--gr1p1_a.t.cpp
+    |  |  |
+    |  |  |--gr1p1_b.h
+    |  |  |--gr1p1_b.cpp
+    |  |  |--gr1p1_b.t.cpp
+    |  |--gr1p2
+    |  |  |--gr1p2_a.h
+    |  |  |--gr1p2_a.cpp
+    |  |  |--gr1p2_a.t.cpp
+    |--gr2
+       |--gr2p1
+          |--gr2p1_a.h
+          |--gr2p1_a.cpp
+          |--gr2p1_a.t.cpp
+...
+
+By convention, the name of a package group should be a mnemonic exactly three
+characters long. The name of a package should be prefixed with the name of the
+package group and should also be a mnemonic no longer than six characters. The
+name of the component should be prefixed by the name of the package followed an
+`_`. All of the names should be in lower case.  For example, in the BDE
+libraries, `bslma_allocator` is the name of a component in the `bslma` package,
+which is part of the `bsl` package group.
+
+For more details on naming conventions and design rules of components,
+packages, and package groups, please see
+[BDE Physical Code Organization Guidelines](https://github.com/bloomberg/bde/wiki/physical-code-organization#physical-code-organization).
+
+#BDE Metadata
+
+There are 5 types of metadata that can be applied to either package or package
+group in a BDE-style repository.  2 types of metadata are required:
+
+* mem -- defines the members of a package or package group
+* dep -- defines the dependencies of a package or package group
+
+And 3 types of metadata are optional:
+
+* opts - defines the build options used internally
+* defs - defines the build options visible externally
+* caps - defines the supported platform and build types
+
+Each type of metadata should be stored as a file in either the `package`
+subdirectory in a package or the `group` subdirectory in a package group.  A
+metadata file's name should begin with the package or package group to which it
+applies, followed by a `.`, and finally followed by the type of the metadata.
+For example, in the BDE libraries, the `mem` file of the package group `bsl` is
+named `bsl.mem` and located at the path `<repo_root>/groups/bsl/group/bsl.mem`;
+the `dep` file of the package `bslstl` is named `bslstl.mem` and located at the
+path `<repo_root>/groups/bsl/group/bslstl.mem`.
+
+##Mem File
+
+A package `mem` file defines the list of member components in the package. A
+package group `mem` file defines the list of member packages in the package
+group.
+
+The `mem` file format is a line separated text file. Each line contains a
+single entry (a component or a package), blank line are ignored, and portions
+of a line can be commented out using the prefix `#`.
+
+##Dep File
+
+A package `dep` file defines the list of packages in the same package group on
+which the said package depends. A package group `dep` file defines the list of
+package groups on which the original package depends.
+
+The `dep` file format is a line separated text file. Each line contains a
+single entry (a package or a package group), blank line are ignored, and
+portions of a line can be commented out using the prefix `#`.
+
+##Options File Format
+
+`opts`, `defs`, and `cap` files are all written in the options file format.
+
+The options file format comprises a set of option rules, processed from top to
+bottom. Each rule contains a condition to match based on the platform and
+configuration and modifies a variable (representing an option) if that
+condition is met.
+
+More acurately, a rule consists of five fields, which together provide the
+criteria under which it applies, and the variable name and value it
+contributes. In order, the five fields are:
+
+1.  An optional command that describes how to combines the value with the
+    accumulated value of the variable produced by the rules that preceded this
+    rule.
+
+2.  A wildcard UPLID that defines what range of platforms the option applies
+    to. The wildcard UPLID can be as vague or precise as necessary, may
+    wildcard any of the six UPLID elements that do not constrain it. Raw
+    options that do not match the UPLID of invocation are eliminated from
+    contributing to the final option value. A raw option may match all UPLIDS,
+    in which case the wildcard UPLID is `*`.
+
+3.  A UFID flag combination that defines the build type flags that apply to it.
+    An option may apply to all build types, in which case the flag combination
+    is `_`.
+
+4. The name of the variable to which the rule contributes.
+
+5. The value contributed by the raw option. This may be empty.
+
+For example, here is a rule that sets the variable `EXC_CXXFLAGS`.
+...
+!! unix-SunOS-*-*-cc  exc  EXC_CXXFLAGS = -features=except
+...
+The `!!` command states that the value should completely override any existing
+values for the `EXC_CXXFLAGS`, but only if the OS type is `unix`, the platform
+is `SunOS`, the compiler is cc, and if an exception-enabled build was requested
+with the `exc` ufid.
+
+The first three fields of an option rule is described in more detailed in the
+three sections below.
+
+Each of `opts`, `defs`, and `cap` files uses a predefined set of variables,
+which are are described in their respective sections below.  For example,
+`opts` and `defs` uses the value of the variable `BDEBUILD_CFLAGS` as the
+options to pass to the C compiler.
+
+###Rule Commands
+
+The first field of an option rule is an _optional_ command that describes how
+to combine the value of the current rule with the value accumulated by previous
+commands.  The following commands are supported:
+
+| Command | Meaning  | Description                                          |
+|---------+----------+------------------------------------------------------|
+| ++      | Add      | Add to end of value, with a leading space. (default) |
+| --      | Insert   | Add to start of value, with a following space.       |
+| <<      | Append   | Add to end of value directly, no leading space.      |
+| >>      | Prepend  | Add to start of value directly, no following space.  |
+| !!      | Override | Completely replace the prior value.                  |
+
+The default command if none is supplied is to append with a leading space (`++`).
+
+###UPLID
+
+The second field of an option rule is a wildcard UPLID.  UPLID stands for
+Universal Platform ID.  It is used to identify the platform and tool-chain used
+to build the repo. This identifier comprises the following parts (in order):
+
+* OS Type
+* OS Name
+* CPU type
+* OS Version
+* Compiler Type
+* Compiler Version
+
+For example, `unix-linux-x86_64-2.6.18-gcc-4.3.2`, identifies a platform
+running Linux (kernel) version 2.6.18, with an X86_64 CPU, using gcc version
+4.3.2. If you are unsure the UPLID of a particular platform, a good way to
+determine it is to run `waf configure` on that platform.
+
+A wildcard UPLID allows the use of the wildcard symbol, `*`, as one or more
+parts of the UPLID.  When `*` is used for a part, any value for that part will
+be matched.
+
+###UFID
+
+The third field of an option rule is an UFID.  UFID stands for Unified Flag ID.
+It is used to identify the configuration used to build the repo.  It comprises
+one or more flags.  The following flags are permissible:
+
+| Flag   | Description                                                 |
+|--------+-------------------------------------------------------------|
+| dbg    | Build with debugging information                            |
+| opt    | Build optimized                                             |
+| exc    | Build with support for exceptions (default no support)      |
+| mt     | Build with support for multi-threading (default no support) |
+| ndebug | Build with NDEBUG defined                                   |
+| 64     | Build for 64-bit architecture (default is 32-bit)           |
+| safe   | Build safe (paranoid) libraries                             |
+| safe2  | Build safe2 (paranoid and binary-incompatible) libraries    |
+| shr    | Build dynamic libraries                                     |
+| pic    | Build static PIC libraries                                  |
+| cpp11  | Build with support for C++11 features                       |
+
+For example, the UFID `dbg_mt_exc_shr` represents a build configuration that
+enables debugging symbols, supports multi-threading and exceptions, and builds
+libraries as dynamic libraries.
+
+The UFID specified in an option rule will be matched only if the current build
+configuration contains all of the UFID of that rule.
+
+For example, suppose that the current build configuration is `dbg_mt_exc`.  A
+rule whose UFID is `dbg_mt` will be matched (assuming that the rule's UPLID
+also matches), but a rule whose UFID is `opt_mt` will not be matched.
+
+###Option File Variable Expansion
+
+The values of a variable can reference other variables.  After all of the
+option files have been read, variables are evaluated by recursive expansion, in
+a manner similar to Make variables. Thus, a variable can not refer to itself,
+or it will result in an infinite recursion during expansion.
+
+For example:
+...
+* _ FOO = a
+* _ BAR = $(FOO) b
+...
+After variables are evaluated, BAR will have a value "a b".
+
+###Option Files Processing Order
+
+There are three levels at which build options can be defined, depending on
+their intended scope of influence:
+
+* Universally. Option rules defined in the default options file are used as the
+  basis for deriving all build options for any unit of release. The value of
+  options defined here can be further augmented or overridden by group- or
+  package-level definitions.
+
+* At the package-group (or isolated package) level. Options defined at this
+  level apply to the whole unit of release, whether it is a package group (in
+  which case all packages in the group are affected by it) or an isolated
+  package such as an application. They reside in metadata files located under
+  the group or package directory of the unit of release.
+
+* At the package (or more specifically, grouped package) level. Options defined
+  at this level apply only to the package in which they reside and not to other
+  packages in the same group. They reside in metadata files located under the
+  package directory within the package.
+
+Each level is processed in order, giving lower levels therefore the ability to
+augment or override the values established by higher ones: Groups can override
+the default value of an option, and packages can override the value established
+by their containing group.
+
+The default options file, default.opts, is stored in the 'etc' directory of the
+open source repo 'bde-tools' hosted on github.
+
+##Opts and Defs Files
+
+An `opts` file defines the internal build options, while the a `defs` file
+defines the exported (externally visible) build options.  Both of these file
+types use the options file format, which allows the specification of the flags
+passed to the compilers and linkers depending on the current platform and
+configuration used.
+
+The following table shows the variables that contribute to the build flags used
+by the build tool:
+
+| Variable Name     | Description                      |
+|-------------------+----------------------------------|
+| BDEBUILD_CFLAGS   | flags passed to the C compiler   |
+| BDEBUILD_CXXFLAGS | flags passed to the C++ compiler |
+| BDEBUILD_LDFLAGS  | flags passed to the linker       |
+
+##Cap File
+
+A `cap` file defines the combinations of platform and build configuration
+supported by a package or a package group.  This file type also uses the opts
+file format.  The capability of a package or package group is determined by the
+value of the variable `CAPABILITY`.  If the value of `CAPABILITY` is unset or
+is `ALWAYS`, then the package or package group is supported on the matched
+platform and build configuration.  If the value of `CAPABILITY` is `NEVER`,
+then the package or package group is not supported.
