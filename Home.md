@@ -7,15 +7,15 @@ including:
 * [Waf-Based Build Tool](http://github.com/bloomberg/bde-tools/wiki/Waf-Build)
 * bde_verify
 
-##Waf-Based Build tool
+#Waf-Based Build tool
 
 This build tool builds on top of [waf](https://code.google.com/p/waf/) to
 support building BDE-style repositories (including the open source BDE
 libraries hosted on github).
 
-For detail documentation, please see the [wiki](wiki/Waf-Build)
+For detail documentation, please see the [wiki](wiki/Waf-Build).
 
-##bde_verify
+#bde_verify
 
 This tool performs a variety of checks intended to foster improved adherence to
 BDE design rules,
