@@ -233,7 +233,7 @@ For example, suppose that the current build configuration is `dbg_mt_exc`.  A
 rule whose UFID is `dbg_mt` will be matched (assuming that the rule's UPLID
 also matches), but a rule whose UFID is `opt_mt` will not be matched.
 
-###Option File Variable Expansion
+###Variable Expansion
 
 The values of a variable can reference other variables.  After all of the
 option files have been read, variables are evaluated by recursive expansion, in
@@ -241,13 +241,13 @@ a manner similar to Make variables. Thus, a variable can not refer to itself,
 or it will result in an infinite recursion during expansion.
 
 For example:
-...
+```
 * _ FOO = a
 * _ BAR = $(FOO) b
-...
+```
 After variables are evaluated, BAR will have a value "a b".
 
-###Option Files Processing Order
+###Processing Order
 
 There are three levels at which build options can be defined, depending on
 their intended scope of influence:
