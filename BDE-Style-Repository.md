@@ -212,12 +212,12 @@ joined together with the delimiter `-`:
 
 For example, `unix-linux-x86_64-2.6.18-gcc-4.3.2` is an UPLID whose OS type is
 `unix`, OS Name is `linux`, CPU type is `x86_64`, OS version is `2.6.18`,
-compiler type is `gcc`, and compiler version is `4.3.2`.
+compiler type is `gcc`, and compiler version is `4.3.2`.  This UPLID identifies
+a platform running Linux (kernel) version 2.6.18, with an X86_64 CPU, using gcc
+version 4.3.2.
 
-This UPLID identifies a platform running Linux (kernel) version 2.6.18, with an
-X86_64 CPU, using gcc version 4.3.2. If you are unsure the UPLID of a
-particular platform, a good way to determine it is to run `waf configure` on
-that platform.
+If you are unsure the UPLID of a particular platform, a good way to determine
+it is to run `waf configure` on that platform.
 
 A wildcard UPLID allows the use of the wildcard symbol, `*`, as one or more
 parts of the UPLID.  When `*` is used for a part, any value for that part will
