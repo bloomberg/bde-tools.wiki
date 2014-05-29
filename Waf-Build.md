@@ -110,27 +110,7 @@ Optional parameters:
 
     Control whether the debug build configuration (`debug`, the default) or the
     release build configuration (`release`) will be used.  Debug builds are
-    unoptimizThe install command copies the library files and pkg-config files created by
-the build command, along with relevant header files, into the install directory.
-The install directory can be specified during the configuration phase by
-setting the `PREFIX` environment variable or the `--prefix` option.
-If both options are specified, `--prefix` takes precedence.
-
-The following directory structure will be created in the install directory:
-```
-<destination dir>
- |
- |--include
-      |
-      |--<all header files>
- |--lib
-      |
-      |--<all package group libraries>
-      |
-      |--pkgconfig
-          |
-          |--<.pc files for each lib>
-```ed and include debugging symbols in the resulting binaries.
+    unoptimized and include debugging symbols in the resulting binaries.
     Release builds are optimized and do not include debugging symbols.
 
 * `--abi-bits` or `-a`
@@ -215,8 +195,8 @@ affecting the configure command:
   The default installation prefix to be used, if no --prefix option is given.
 
 Successful execution of the configure command creates a build output
-subdirectory, named 'build' by default (can be set using the `-o` option), that
-will contain any future build artifacts.
+sub-directory, named 'build' by default (can be set using the `-o` option),
+that will contain any future build artifacts.
 
 ##Build Command
 
