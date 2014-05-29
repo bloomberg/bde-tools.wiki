@@ -39,10 +39,10 @@ For a repository to be usable with waf:
 The following steps can be used to build package and package group libraries,
 but not test drivers:
 
+```shell
+waf configure
+waf build
 ```
- $ waf configure
- $ waf build
-..
 
 To also build the test drivers, use:
 
@@ -67,23 +67,33 @@ waf command [options]
 Waf provides the following commands, which correspond to popular Makefile
 targets in open source projects:
 
-* build - build the libraries in the repository, including potentially building
-  and running the test drivers
+* build
 
-* configure - configure the repository for building and installation, this
-  command needs to be run only once per build configuration
+    Build the libraries in the repository, including potentially building and
+    running the test drivers
 
-* install - copy the libraries files, public header files, and the generated
-  pkg-config files into the installation destination directory.
+* configure
 
-* clean - remove build artifacts but keep the configuration cache.
+    Configure the repository for building and installation, this command needs
+    to be run only once per build configuration
 
-* distclean - remove build artifacts and the configuration cache.
+* install
+
+    Copy the libraries files, public header files, and the generated pkg-config
+    files into the installation destination directory.
+
+* clean
+
+    Remove build artifacts but keep the configuration cache.
+
+* distclean
+
+    Remove build artifacts and the configuration cache.
 
 You can view the list of options available for each command by running:
-...
- $ waf --help
-...
+```shell
+waf --help
+```
 
 ##Configure Command
 
@@ -146,24 +156,6 @@ Optional parameters:
 
     Set the installation prefix.
 
-There are two ways to specify the build configuration:
-* Specify the [UFID](wiki/BDE-Style-Repository.md#UFID) using the `-t` option.
-
-* Using the qualified build options, such as `--abi-bits`, `--build-type`,
-  `--library-type`. The configuration command will convert these options into a
-  UFID value.
-
-If both the UFID (using the `-t` option) and some of the qualified build
-options are specified, the UFID will take precedence.  Note that the universe
-of possible build configurations that can be specified using the UFID is
-greater than that of qualified build options.  For example, debug and optimized
-build can both be enabled using the UFID `dbg_opt`.  However, this can not be
-done using the qualified build options, because `--build-type` can be set to
-either `debug` or `release` (equivalent to optimized), but not both.  This
-restriction is intentional -- the qualified build options are intended to cover
-the most frequently used build configurations (especially those used by
-application developers), but not the exhaustive set of build configurations.
-
 Environment variables can be used to argument the behavior of the configure
 command.  By default, the configure command tries to determine a suitable C and
 C++ compiler from the `PATH` environment variable.  You can specify an explicit
@@ -197,6 +189,27 @@ affecting the configure command:
 Successful execution of the configure command creates a build output
 sub-directory, named 'build' by default (can be set using the `-o` option),
 that will contain any future build artifacts.
+
+###UFID And Qualified Build Options
+
+There are two ways to specify the build configuration:
+
+* Specify the [UFID](wiki/BDE-Style-Repository.md#UFID) using the `-t` option.
+
+* Using the qualified build options, such as `--abi-bits`, `--build-type`,
+  `--library-type`. The configuration command will convert these options into a
+  UFID value.
+
+If both the UFID (using the `-t` option) and some of the qualified build
+options are specified, the UFID will take precedence.  Note that the universe
+of possible build configurations that can be specified using the UFID is
+greater than that of qualified build options.  For example, debug and optimized
+build can both be enabled using the UFID `dbg_opt`.  However, this can not be
+done using the qualified build options, because `--build-type` can be set to
+either `debug` or `release` (equivalent to optimized), but not both.  This
+restriction is intentional -- the qualified build options are intended to cover
+the most frequently used build configurations (especially those used by
+application developers), but not the exhaustive set of build configurations.
 
 ##Build Command
 
