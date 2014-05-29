@@ -106,8 +106,8 @@ metadata file's name should begin with the package or package group to which it
 applies, followed by a `.`, and finally followed by the type of the metadata.
 For example, in the BDE libraries, the `mem` file of the package group `bsl` is
 named `bsl.mem` and located at the path `<repo_root>/groups/bsl/group/bsl.mem`;
-the `dep` file of the package `bslstl` is named `bslstl.mem` and located at the
-path `<repo_root>/groups/bsl/group/bslstl.mem`.
+the `dep` file of the package `bslstl` is named `bslstl.dep` and located at the
+path `<repo_root>/groups/bsl/group/bslstl.dep`.
 
 ##Mem File
 
@@ -200,19 +200,24 @@ The default command if none is supplied is to append with a leading space (`++`)
 
 The second field of an option rule is a wildcard UPLID.  UPLID stands for
 Universal Platform ID.  It is used to identify the platform and tool-chain used
-to build the repo. This identifier comprises the following parts (in order):
+to build the repo. This identifier comprises the following parts (in order)
+joined together with the delimiter `-`:
 
-* OS Type
-* OS Name
-* CPU type
-* OS Version
-* Compiler Type
-* Compiler Version
+1. OS Type
+2. OS Name
+3. CPU type
+4. OS Version
+5. Compiler Type
+6. Compiler Version
 
-For example, `unix-linux-x86_64-2.6.18-gcc-4.3.2`, identifies a platform
-running Linux (kernel) version 2.6.18, with an X86_64 CPU, using gcc version
-4.3.2. If you are unsure the UPLID of a particular platform, a good way to
-determine it is to run `waf configure` on that platform.
+For example, `unix-linux-x86_64-2.6.18-gcc-4.3.2` is an UPLID whose OS type is
+`unix`, OS Name is `linux`, CPU type is `x86_64`, OS version is `2.6.18`,
+compiler type is `gcc`, and compiler version is `4.3.2`.
+
+This UPLID identifies a platform running Linux (kernel) version 2.6.18, with an
+X86_64 CPU, using gcc version 4.3.2. If you are unsure the UPLID of a
+particular platform, a good way to determine it is to run `waf configure` on
+that platform.
 
 A wildcard UPLID allows the use of the wildcard symbol, `*`, as one or more
 parts of the UPLID.  When `*` is used for a part, any value for that part will
