@@ -19,17 +19,17 @@ characteristics:
 The source code must be organized into 3 hierarchical level of aggregation (in
 order from the smallest and largest): components, packages, and package groups.
 
-A component comprises a header (.h) file, its implementation (.cpp) file, and
-an associated test driver (.t.cpp) file.  A package comprises a set of
-components.  A package group comprises a set of packages.
+* A component comprises a header (.h) file, its implementation (.cpp) file, and
+  an associated test driver (.t.cpp) file.  A package comprises a set of
+  components.  A package group comprises a set of packages.
 
-A package group is a directory physically located at the path
-`<repo_root>/groups/<package_group_name>`.  The package group directory
-contains packages as sub-directories.
+* A package group is a directory physically located at the path
+  `<repo_root>/groups/<package_group_name>`.  The package group directory
+  contains packages as sub-directories.
 
-A package is a directory physically located at the path
-`<repo_root>/groups/<package_group_name>/<package_name>`. The package directory
-contains source files associated with its components.
+* A package is a directory physically located at the path
+  `<repo_root>/groups/<package_group_name>/<package_name>`. The package
+  directory contains source files associated with its components.
 
 For example, suppose that we have a BDE-style repository containing two package
 groups, `gr1` and `gr2`.  `gr1` contains 2 packages `gr1p1` and `gr1p2`, and
