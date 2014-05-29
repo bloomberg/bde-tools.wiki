@@ -171,7 +171,7 @@ to combine the value of the current rule with the value accumulated by previous
 commands.  The following commands are supported:
 
 | Command | Meaning  | Description                                          |
-|---------+----------+------------------------------------------------------|
+|---------|----------|------------------------------------------------------|
 | ++      | Add      | Add to end of value, with a leading space. (default) |
 | --      | Insert   | Add to start of value, with a following space.       |
 | <<      | Append   | Add to end of value directly, no leading space.      |
@@ -209,7 +209,7 @@ It is used to identify the configuration used to build the repo.  It comprises
 one or more flags.  The following flags are permissible:
 
 | Flag   | Description                                                 |
-|--------+-------------------------------------------------------------|
+|--------|-------------------------------------------------------------|
 | dbg    | Build with debugging information                            |
 | opt    | Build optimized                                             |
 | exc    | Build with support for exceptions (default no support)      |
@@ -288,7 +288,7 @@ The following table shows the variables that contribute to the build flags used
 by the build tool:
 
 | Variable Name     | Description                      |
-|-------------------+----------------------------------|
+|-------------------|----------------------------------|
 | BDEBUILD_CFLAGS   | flags passed to the C compiler   |
 | BDEBUILD_CXXFLAGS | flags passed to the C++ compiler |
 | BDEBUILD_LDFLAGS  | flags passed to the linker       |

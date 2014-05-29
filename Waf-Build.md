@@ -27,7 +27,7 @@ For a repository to be usable with waf:
 #Supported Platform and Compilers
 
 | OS      | Compilers                                                  |
-|---------+------------------------------------------------------------|
+|---------|------------------------------------------------------------|
 | Linux   | gcc 4.1+, clang 3.x                                        |
 | Darwin  | gcc 4.1+, clang 3.x                                        |
 | Windows | Visual Studio 2008, Visual Studio 2010, Visual Studio 2012 |
