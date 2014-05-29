@@ -18,10 +18,11 @@ characteristics:
 
 The source code must be organized into 3 hierarchical level of aggregation (in
 order from the smallest and largest): components, packages, and package groups.
+A package comprises a set of components; a package group comprises a set of
+packages.
 
 * A component comprises a header (.h) file, its implementation (.cpp) file, and
-  an associated test driver (.t.cpp) file.  A package comprises a set of
-  components.  A package group comprises a set of packages.
+  an associated test driver (.t.cpp) file.
 
 * A package group is a directory physically located at the path
   `<repo_root>/groups/<package_group_name>`.  The package group directory
@@ -75,16 +76,29 @@ packages, and package groups, please see
 #BDE Metadata
 
 There are 5 types of metadata that can be applied to either package or package
-group in a BDE-style repository.  2 types of metadata are required:
+group in a BDE-style repository.  Two types of metadata are required:
 
-* mem -- defines the members of a package or package group
-* dep -- defines the dependencies of a package or package group
+* `mem`
 
-And 3 types of metadata are optional:
+    Define the members of a package or package group.
 
-* opts - defines the build options used internally
-* defs - defines the build options visible externally
-* caps - defines the supported platform and build types
+* `dep`
+
+    Define the dependencies of a package or package group.
+
+And three types of metadata are optional:
+
+* `opts`
+
+    Define the build options used internally.
+
+* `defs`
+
+    Define the build options visible externally.
+
+* `caps`
+
+    Define the supported platform and build types.
 
 Each type of metadata should be stored as a file in either the `package`
 subdirectory in a package or the `group` subdirectory in a package group.  A
