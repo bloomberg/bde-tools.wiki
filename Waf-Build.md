@@ -67,26 +67,26 @@ waf command [options]
 Waf provides the following commands, which correspond to popular Makefile
 targets in open source projects:
 
-* build
+* `build`
 
     Build the libraries in the repository, including potentially building and
     running the test drivers
 
-* configure
+* `configure`
 
     Configure the repository for building and installation, this command needs
     to be run only once per build configuration
 
-* install
+* `install`
 
     Copy the libraries files, public header files, and the generated pkg-config
     files into the installation destination directory.
 
-* clean
+* `clean`
 
     Remove build artifacts but keep the configuration cache.
 
-* distclean
+* `distclean`
 
     Remove build artifacts and the configuration cache.
 
@@ -165,26 +165,35 @@ can be used to add additional preprocessor flags, compiler flags, linker flags,
 and the installation prefix. Here is a complete list of environment variables
 affecting the configure command:
 
-* CFLAGS
-  Selects compilation options for when the C compiler is used, e.g. "-Wall".
+* `CFLAGS`
 
-* CXXFLAGS
-  Selects compilation options for when the C++ compiler is used, e.g. "-Wall".
+    Extra C compiler options, e.g., "-O3"
 
-* CPPFLAGS
-  Selects C preprocessor options, e.g. "-DFOO=bar"
+* `CXXFLAGS`
 
-* LINKFLAGS
-  Extra linker options, e.g. "-L/usr/local -lsome-library"
+    Extra C++ compiler options, e.g., "-O3"
 
-* CC
-  The C compiler that will be used instead of the platform default. Example CC=/usr/bin/gcc-4.8.1
+* `CPPFLAGS`
 
-* CXX
-  The C++ compiler that will be used instead of the platform default. Example CXX=/usr/bin/g++-4.8.1
+    Extra preprocessor options, e.g., "-DFOO=bar"
 
-* PREFIX
-  The default installation prefix to be used, if no --prefix option is given.
+* `LINKFLAGS`
+
+    Extra linker options, e.g., "-L/usr/local -lsome-library"
+
+* `CC`
+
+    The C compiler that will be used instead of the platform defaul, e.g.,
+    CC=/usr/bin/gcc-4.8.1
+
+* `CXX`
+
+    The C++ compiler that will be used instead of the platform default, e.g.,
+    CXX=/usr/bin/g++-4.8.1
+
+* `PREFIX`
+
+    The installation prefix to use, if `--prefix` option is not specified
 
 Successful execution of the configure command creates a build output
 sub-directory, named 'build' by default (can be set using the `-o` option),
