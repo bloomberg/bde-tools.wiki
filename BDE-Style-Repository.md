@@ -184,7 +184,7 @@ options to pass to the C compiler.
 
 The first field of an option rule is an _optional_ command that describes how
 to combine the value of the current rule with the value accumulated by previous
-commands.  The following commands are supported:
+rules.  The following commands are supported:
 
 | Command | Meaning  | Description                                          |
 |---------|----------|------------------------------------------------------|
@@ -269,28 +269,24 @@ There are three levels at which build options can be defined, depending on
 their intended scope of influence:
 
 * Universally. Option rules defined in the default options file are used as the
-  basis for deriving all build options for any unit of release. The value of
-  options defined here can be further augmented or overridden by group- or
-  package-level definitions.
+  basis for deriving all build options for any package or package group. The
+  value of variables defined here can be further augmented or overridden by
+  group- or package-level rules.  The default options file, default.opts, is
+  stored in the 'etc' directory of the open source repo 'bde-tools' hosted on
+  github.
 
-* At the package-group (or isolated package) level. Options defined at this
-  level apply to the whole unit of release, whether it is a package group (in
-  which case all packages in the group are affected by it) or an isolated
-  package such as an application. They reside in metadata files located under
-  the group or package directory of the unit of release.
+* At the package-group level. Option rules defined at this level apply to the
+  whole package group. These rules are processed after those in the default
+  options file.
 
-* At the package (or more specifically, grouped package) level. Options defined
-  at this level apply only to the package in which they reside and not to other
-  packages in the same group. They reside in metadata files located under the
-  package directory within the package.
+* At the package level. Options defined at this level apply only to the package
+  in which they reside and not to other packages in the same package
+  group.  These rules are processed after those for package groups.
 
 Each level is processed in order, giving lower levels therefore the ability to
 augment or override the values established by higher ones: Groups can override
 the default value of an option, and packages can override the value established
 by their containing group.
-
-The default options file, default.opts, is stored in the 'etc' directory of the
-open source repo 'bde-tools' hosted on github.
 
 ##Opts and Defs Files
 
