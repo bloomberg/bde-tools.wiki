@@ -98,11 +98,11 @@ waf --help
 ##Configure Command
 
 The first step in building a BDE-Style repository is to use waf to prepares the
- repository for building with a specified build configuration using the
- "configure" command.  This command reads the BDE metadata files to determine
- the source files to build, and the appropriate compiler and linker flags to
- use. This information is cached, so the command only needs to be invoked once
- per build configuration.
+repository for building with a specified build configuration using the
+"configure" command.  This command reads the BDE metadata files to determine
+the source files to build, and the appropriate compiler and linker flags to
+use. This information is cached, so the command only needs to be invoked once
+per build configuration.
 
 ```Shell
 waf configure [-t=(UFID)] [--build-type=(debug|release)] [--abi-bits=(32|64)] [--library-type=(static|shared)]
@@ -114,30 +114,12 @@ Optional parameters:
 * `-t`
     Specify the build option using the [UFID](wiki/BDE-Style-Repository.md#UFID)
 
-* `--build-type` or `-b`
-
-    choices: `debug` (default), `release`
-
-    Control whether the debug build configuration (`debug`, the default) or the
-    release build configuration (`release`) will be used.  Debug builds are
-    unoptimized and include debugging symbols in the resulting binaries.
-    Release builds are optimized and do not include debugging symbols.
-
 * `--abi-bits` or `-a`
 
     choices: `32` (default), `64`
 
     Control whether the build system produces 32-bit x86 (`32`) or 64-bit x86_64
     (`64`) object files and libraries.
-
-* `--library-type`
-
-    choices: `static` (default), `shared`
-
-    Control whether the build system produces static libraries (`.a` files) or
-    shared libraries (`.so` files).  Note that shared library builds are
-    currently not supported on windows.
-
 
 * `--assert-level`
 
@@ -147,6 +129,23 @@ Optional parameters:
     debugging code in the libraries. See the component level documentation in
     `bsls_assert.h` for more details on Safe mode.
 
+* `--build-type` or `-b`
+
+    choices: `debug` (default), `release`
+
+    Control whether the debug build configuration (`debug`, the default) or the
+    release build configuration (`release`) will be used.  Debug builds are
+    unoptimized and include debugging symbols in the resulting binaries.
+    Release builds are optimized and do not include debugging symbols.
+
+* `--library-type`
+
+    choices: `static` (default), `shared`
+
+    Control whether the build system produces static libraries (`.a` files) or
+    shared libraries (`.so` files).  Note that shared library builds are
+    currently not supported on windows.
+
 * `--out` or `-o`
 
     Specify the output directory that will contain the build artifacts and the
@@ -155,6 +154,15 @@ Optional parameters:
 * `--prefix`
 
     Set the installation prefix.
+
+* `--msvc_version`
+
+    choices: msvc 11.0 (default), msvc 10.0, msvc 9.0
+
+    For windows only: use either the compiler and linker provided by Visual
+    Studio 2012 (msvc 11.0, the default), Visual Studio 2100 (msvc 10.0), or
+    Visual Studio 2008 (msvc 9.0).
+
 
 Environment variables can be used to argument the behavior of the configure
 command.  By default, the configure command tries to determine a suitable C and
@@ -184,12 +192,18 @@ affecting the configure command:
 * `CC`
 
     The C compiler that will be used instead of the platform defaul, e.g.,
-    CC=/usr/bin/gcc-4.8.1
+    CC=/usr/bin/gcc-4.8.1. Note that this environment variable is not
+    applicable when building using Visual Studio on Windows; To select from
+    multiple visual studio compilers installed on the system, use the
+    `--msvc_version` option instead.
 
 * `CXX`
 
     The C++ compiler that will be used instead of the platform default, e.g.,
-    CXX=/usr/bin/g++-4.8.1
+    CXX=/usr/bin/g++-4.8.1. Note that this environment variable is not
+    applicable when building using Visual Studio on Windows; To select from
+    multiple visual studio compilers installed on the system, use the
+    `--msvc_version` option instead.
 
 * `PREFIX`
 
@@ -309,3 +323,33 @@ The following directory structure will be created in the install directory:
           |
           |--<.pc files for each lib>
 ```
+
+#Building on Windows
+
+Waf can be used on the windows command prompt in the same way as it can be used
+on Unix platforms.  You can select the version of Visual Studio compiler to use
+at configuration time using the `--msvc_version` option.
+
+_Important_: You should use a _regular_ command prompt (cmd.exe) instead of the
+command prompt provided by a specific version of Visual Studio, because waf can
+be configured to use a version of Visual Studio different from the one
+supported by the that command prompt.
+
+Waf can be used to generate a Visual Studio solution by running the waf
+commands 'msvs' or 'msvs2008'. The 'msvs' command generates a Visual Studio
+2010 solution named project.sln, and 'msvs2008' generates a Visual Studio
+solution named project_2008.sln.
+
+The generated Visual Studio solution still uses waf as the backend for
+compiling and linking, so it simply serve as an alternate interface from
+running waf directly on the command line.
+
+#Building on OSX
+
+Waf can be used to generate a xcode project by running the waf command
+'xcode'. This command generates a Xcode project named foldername.xcodeproj,
+where 'foldername' is the name of root directory of the source repository.
+
+The generated Xcode project still uses waf as the backend for compiling and
+linking, so it simply serve as an alternate interface from running waf directly
+on the command line.
