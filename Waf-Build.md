@@ -70,12 +70,12 @@ targets in open source projects:
 * `build`
 
     Build the libraries in the repository, including potentially building and
-    running the test drivers
+    running the test drivers.
 
 * `configure`
 
     Configure the repository for building and installation, this command needs
-    to be run only once per build configuration
+    to be run only once per build configuration.
 
 * `install`
 
@@ -173,23 +173,23 @@ linker flags, and the installation prefix.
 
 * `CFLAGS`
 
-    Extra C compiler options, e.g., "-O3"
+    Set extra C compiler options, e.g., "-O3".
 
 * `CXXFLAGS`
 
-    Extra C++ compiler options, e.g., "-O3"
+    Set extra C++ compiler options, e.g., "-O3".
 
 * `CPPFLAGS`
 
-    Extra preprocessor options, e.g., "-DFOO=bar"
+    Set extra preprocessor options, e.g., "-DFOO=bar".
 
 * `LINKFLAGS`
 
-    Extra linker options, e.g., "-L/usr/local -lsome-library"
+    Set extra linker options, e.g., "-L/usr/local -lsome-library".
 
 * `CC`
 
-    The C compiler that will be used instead of the platform defaul, e.g.,
+    Set the C compiler that will be used instead of the platform defaul, e.g.,
     CC=/usr/bin/gcc-4.8.1. Note that this environment variable is not
     applicable when building using Visual Studio on Windows; To select from
     multiple visual studio compilers installed on the system, use the
@@ -197,15 +197,15 @@ linker flags, and the installation prefix.
 
 * `CXX`
 
-    The C++ compiler that will be used instead of the platform default, e.g.,
-    CXX=/usr/bin/g++-4.8.1. Note that this environment variable is not
+    Set the C++ compiler that will be used instead of the platform default,
+    e.g., CXX=/usr/bin/g++-4.8.1. Note that this environment variable is not
     applicable when building using Visual Studio on Windows; To select from
     multiple visual studio compilers installed on the system, use the
     `--msvc_version` option instead.
 
 * `PREFIX`
 
-    The installation prefix to use, if `--prefix` option is not specified
+    Set the installation prefix to use, if `--prefix` option is not specified
 
 Successful execution of the configure command creates a build output
 sub-directory, named 'build' by default (can be set using the `-o` option),
@@ -281,15 +281,23 @@ Optional parameters:
 
 ###Build Output
 
-The build process will create a number of subdirectories under the build output directory:
+The build process will create a number of sub-directories under the build output
+directory:
 
-* `build/c4che`: This directory contains the cached build settings used by waf.
-* `build/groups`: This directory contains the built object files and library
-                  files.  The relative path to the build output directory of
-                  each output file (source file or library file) is the same as
-                  the relative path of the source file or directory from
-                  which the output file is built.
-* `build/vc`: This directory contains a pkgconfig file for each package group library.
+* `build/c4che`
+
+    Contain the cached build settings used by waf.
+
+* `build/groups`
+
+    Contain the built object files and library files.  The relative path to the
+    build output directory of each output file (source file or library file) is
+    the same as the relative path of the source file or directory from which
+    the output file is built.
+
+* `build/vc`
+
+    Contain a pkg-config file for each package group library.
 
 
 ##Install Command
