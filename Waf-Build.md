@@ -34,7 +34,7 @@ For a repository to be usable with waf:
 | Solaris | gcc 4.1+, Sun Studio 11, Sun Studio 12                     |
 | AIX     | gcc 4.1+, Xlc 9, Xlc 10, Xlc 11                            |
 
-#Quick Start
+#Basic Build
 
 The following steps can be used to build package and package group libraries,
 but not test drivers:
@@ -164,14 +164,12 @@ Optional parameters:
     Visual Studio 2008 (msvc 9.0).
 
 
-Environment variables can be used to argument the behavior of the configure
-command.  By default, the configure command tries to determine a suitable C and
-C++ compiler from the `PATH` environment variable.  You can specify an explicit
-C compiler using the CC environment variable, and you can specify an explicit
-C++ compiler using the CXX environment variable. Other environment variables
-can be used to add additional preprocessor flags, compiler flags, linker flags,
-and the installation prefix. Here is a complete list of environment variables
-affecting the configure command:
+Some environment variables also affect the behavior of the configure command.
+By default, the configure command tries to determine a suitable C and C++
+compiler from the `PATH` environment variable.  You can override the compilers
+used by setting the `C` and `CXX` environment variables. Other environment
+variables can be used to add additional preprocessor flags, compiler flags,
+linker flags, and the installation prefix.
 
 * `CFLAGS`
 
