@@ -229,19 +229,19 @@ The third field of an option rule is an UFID.  UFID stands for Unified Flag ID.
 It is used to identify the configuration used to build the repo.  It comprises
 one or more flags.  The following flags are permissible:
 
-| Flag   | Description                                                 |
-|--------|-------------------------------------------------------------|
-| dbg    | Build with debugging information                            |
-| opt    | Build optimized                                             |
-| exc    | Build with support for exceptions (default no support)      |
-| mt     | Build with support for multi-threading (default no support) |
-| ndebug | Build with NDEBUG defined                                   |
-| 64     | Build for 64-bit architecture (default is 32-bit)           |
-| safe   | Build safe (paranoid) libraries                             |
-| safe2  | Build safe2 (paranoid and binary-incompatible) libraries    |
-| shr    | Build dynamic libraries                                     |
-| pic    | Build static PIC libraries                                  |
-| cpp11  | Build with support for C++11 features                       |
+| Flag   | Description                                                  |
+|--------|--------------------------------------------------------------|
+| dbg    | Build with debugging information.                            |
+| opt    | Build optimized                                              |
+| exc    | Build with support for exceptions (default no support).      |
+| mt     | Build with support for multi-threading (default no support). |
+| ndebug | Build with NDEBUG defined.                                   |
+| 64     | Build for 64-bit architecture (default is 32-bit).           |
+| safe   | Build safe (paranoid) libraries                              |
+| safe2  | Build safe2 (paranoid and binary-incompatible) libraries.    |
+| shr    | Build dynamic libraries.                                     |
+| pic    | Build static PIC libraries.                                  |
+| cpp11  | Build with support for C++11 features.                       |
 
 For example, the UFID `dbg_mt_exc_shr` represents a build configuration that
 enables debugging symbols, supports multi-threading and exceptions, and builds
@@ -304,11 +304,11 @@ configuration used.
 The following table shows the variables that contribute to the build flags used
 by the build tool:
 
-| Variable Name     | Description                      |
-|-------------------|----------------------------------|
-| BDEBUILD_CFLAGS   | flags passed to the C compiler   |
-| BDEBUILD_CXXFLAGS | flags passed to the C++ compiler |
-| BDEBUILD_LDFLAGS  | flags passed to the linker       |
+| Variable Name     | Description                        |
+|-------------------|------------------------------------|
+| BDEBUILD_CFLAGS   | Options passed to the C compiler   |
+| BDEBUILD_CXXFLAGS | Options passed to the C++ compiler |
+| BDEBUILD_LDFLAGS  | Options passed to the linker       |
 
 ##Cap File
 
