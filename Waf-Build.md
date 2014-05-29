@@ -16,7 +16,7 @@ simply as waf.
 For a repository to be usable with waf:
 
 * The repository must be a conforming
-  [BDE-Style Repository](wiki/BDE-Style-Repository).
+  [BDE-Style Repository](BDE-Style-Repository).
 
 * A copy of `bde-tools/extras/wscript` must be located at the root directory of
   the repository.
