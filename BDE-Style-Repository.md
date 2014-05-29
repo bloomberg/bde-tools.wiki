@@ -38,7 +38,7 @@ groups, `gr1` and `gr2`.  `gr1` contains 2 packages `gr1p1` and `gr1p2`, and
 `gr2p1_a`.  The repository should have the following files and directory
 structures:
 
-...
+```
  |--groups
     |--gr1
     |  |--gr1p1
@@ -58,7 +58,7 @@ structures:
           |--gr2p1_a.h
           |--gr2p1_a.cpp
           |--gr2p1_a.t.cpp
-...
+```
 
 By convention, the name of a package group should be a mnemonic exactly three
 characters long. The name of a package should be prefixed with the name of the

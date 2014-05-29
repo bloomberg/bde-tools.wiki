@@ -16,7 +16,7 @@ simply as waf.
 For a repository to be usable with waf:
 
 * The repository must be a conforming
-  [BDE-style repository](wiki/BDE-Style-Repository).
+  [BDE-Style Repository](wiki/BDE-Style-Repository).
 
 * A copy of `bde-tools/extras/wscript` must be located at the root directory of
   the repository.
@@ -39,30 +39,30 @@ For a repository to be usable with waf:
 The following steps can be used to build package and package group libraries,
 but not test drivers:
 
-...
+```
  $ waf configure
  $ waf build
 ..
 
 To also build the test drivers, use:
 
-...
- $ waf build --test build
-...
+```shell
+waf build --test build
+```
 
 To build and run the test drivers, use:
 
-...
- $ waf build --test run
-...
+```shell
+waf build --test run
+```
 
 #Waf Commands
 
 Waf commands can be invoked by running:
 
-...
- $ waf command [options]
-...
+```shell
+waf command [options]
+```
 
 Waf provides the following commands, which correspond to popular Makefile
 targets in open source projects:
