@@ -208,7 +208,7 @@ linker flags, and the installation prefix.
 
 * `PREFIX`
 
-    Set the installation prefix to use, if `--prefix` option is not specified
+    Set the installation prefix to use, if `--prefix` option is not specified.
 
 Successful execution of the configure command creates a build output
 sub-directory, named 'build' by default (can be set using the `-o` option),
@@ -218,7 +218,7 @@ that will contain any future build artifacts.
 
 There are two ways to specify the build configuration:
 
-* Specify the [UFID](wiki/BDE-Style-Repository.md#UFID) using the `-t` option.
+* Specify the [UFID](BDE-Style-Repository.md#UFID) using the `-t` option.
 
 * Using the qualified build options, such as `--abi-bits`, `--build-type`,
   `--library-type`. The configuration command will convert these options into a
