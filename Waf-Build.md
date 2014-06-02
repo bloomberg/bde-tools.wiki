@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+**Table of Contents**
 
 - [Introduction](#introduction)
 - [Prerequisites](#prerequisites)
@@ -135,7 +135,7 @@ waf configure [-t=(UFID)] [--build-type=(debug|release)] [--abi-bits=(32|64)] [-
 Optional parameters:
 
 * `-t`
-    Specify the build option using the [UFID](wiki/BDE-Style-Repository.md#ufid)
+    Specify the build option using the [UFID](wiki/BDE-Style-Repository#ufid)
 
 * `--abi-bits` or `-a`
 
@@ -238,7 +238,7 @@ that will contain any future build artifacts.
 
 There are two ways to specify the build configuration:
 
-* Specify the [UFID](BDE-Style-Repository.md#ufid) using the `-t` option.
+* Specify the [UFID](BDE-Style-Repository#ufid) using the `-t` option.
 
 * Using the qualified build options, such as `--abi-bits`, `--build-type`,
   `--library-type`. The configuration command will convert these options into a
