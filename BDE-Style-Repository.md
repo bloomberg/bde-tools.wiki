@@ -1,3 +1,23 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [Introduction](#introduction)
+- [BDE Physical Code Organization](#bde-physical-code-organization)
+- [BDE Metadata](#bde-metadata)
+  - [Mem File](#mem-file)
+  - [Dep File](#dep-file)
+  - [Options File Format](#options-file-format)
+    - [Rule Commands](#rule-commands)
+    - [UPLID](#uplid)
+    - [UFID](#ufid)
+    - [Variable Expansion](#variable-expansion)
+    - [Processing Order](#processing-order)
+  - [Opts and Defs Files](#opts-and-defs-files)
+  - [Cap File](#cap-file)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 #Introduction
 
 For a repository to be a BDE-Style repository, it must have the following

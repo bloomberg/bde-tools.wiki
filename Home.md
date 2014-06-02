@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [Introduction](#introduction)
+- [Waf-Based Build tool](#waf-based-build-tool)
+- [bde_verify](#bde_verify)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 #Introduction
 
 This repository contains a collection of useful tools to help with the

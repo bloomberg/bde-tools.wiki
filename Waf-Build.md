@@ -1,3 +1,23 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [Introduction](#introduction)
+- [Prerequisites](#prerequisites)
+- [Supported Platform and Compilers](#supported-platform-and-compilers)
+- [Basic Build](#basic-build)
+- [Waf Commands](#waf-commands)
+  - [Configure Command](#configure-command)
+    - [UFID And Qualified Build Options](#ufid-and-qualified-build-options)
+  - [Build Command](#build-command)
+    - [Build Output](#build-output)
+  - [Install Command](#install-command)
+- [Load External Dependencies Using Pkg-config](#load-external-dependencies-using-pkg-config)
+- [Building on Windows](#building-on-windows)
+- [Building on OSX](#building-on-osx)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 #Introduction
 
 The waf-based build tool supports building BDE-style repositories, including
@@ -115,7 +135,7 @@ waf configure [-t=(UFID)] [--build-type=(debug|release)] [--abi-bits=(32|64)] [-
 Optional parameters:
 
 * `-t`
-    Specify the build option using the [UFID](wiki/BDE-Style-Repository.md#UFID)
+    Specify the build option using the [UFID](wiki/BDE-Style-Repository.md#ufid)
 
 * `--abi-bits` or `-a`
 
@@ -218,7 +238,7 @@ that will contain any future build artifacts.
 
 There are two ways to specify the build configuration:
 
-* Specify the [UFID](BDE-Style-Repository.md#UFID) using the `-t` option.
+* Specify the [UFID](BDE-Style-Repository.md#ufid) using the `-t` option.
 
 * Using the qualified build options, such as `--abi-bits`, `--build-type`,
   `--library-type`. The configuration command will convert these options into a
