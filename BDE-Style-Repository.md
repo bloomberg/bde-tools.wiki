@@ -20,15 +20,16 @@
 
 #Introduction
 
-For a repository to be a BDE-Style repository, it must have the following
-characteristics:
+For a repository to be a conforming BDE-Style repository, it must have the
+following characteristics:
 
 * __Must__ follow the
   [BDE Physical Code Organization Guidelines](https://github.com/bloomberg/bde/wiki/physical-code-organization#physical-code-organization). This
   also briefly summarized in the BDE Physical Code Organization section below.
 
-* __Must__ provide 2 metadata files, `mem` and `dep`, to define the members and
-  dependencies of each package group or package respectively.
+* __Must__ provide 2 metadata files, `mem` and `dep`, for each package group or
+  package to define the members and dependencies respectively of that package
+  group or package .
 
 * Can __optionally__ provide 3 metadata files, `opts`, `defs`, and `cap`, to
   define the build options, external build definitions, and build capabilities
