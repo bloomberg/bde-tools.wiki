@@ -135,7 +135,7 @@ waf configure [-t=(UFID)] [--build-type=(debug|release)] [--abi-bits=(32|64)] [-
 Optional parameters:
 
 * `-t`
-    Specify the build option using the [UFID](wiki/BDE-Style-Repository)
+    Specify the build option using the [UFID](BDE-Style-Repository#ufid)
 
 * `--abi-bits` or `-a`
 
@@ -238,7 +238,7 @@ that will contain any future build artifacts.
 
 There are two ways to specify the build configuration:
 
-* Specify the [UFID](BDE-Style-Repository) using the `-t` option.
+* Specify the [UFID](BDE-Style-Repository#ufid) using the `-t` option.
 
 * Using the qualified build options, such as `--abi-bits`, `--build-type`,
   `--library-type`. The configuration command will convert these options into a
