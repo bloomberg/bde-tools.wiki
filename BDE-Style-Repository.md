@@ -169,10 +169,9 @@ contributes. In order, the five fields are:
 
 2.  A wildcard UPLID that defines what range of platforms the option applies
     to. The wildcard UPLID can be as vague or precise as necessary, and may
-    wildcard any of the six UPLID elements that do not constrain it. Raw
-    options that do not match the UPLID of invocation are eliminated from
-    contributing to the final option value. A raw option may match all UPLIDS,
-    in which case the wildcard UPLID is `*`.
+    wildcard (`*`) any of the six UPLID elements that do not constrain it. An 
+    option rule may match all UPLIDS, in which case its wildcard UPLID is just 
+    `*`.
 
 3.  A UFID flag combination that defines the build type flags that apply to it.
     An option may apply to all build types, in which case the flag combination
