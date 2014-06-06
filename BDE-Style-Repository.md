@@ -309,15 +309,15 @@ their intended scope of influence:
   in which they reside and not to other packages in the same package
   group.  These rules are processed after those for package groups.
 
-Each level is processed in order, giving lower levels therefore the ability to
+Each level is processed in order, thereby giving lower levels the ability to
 augment or override the values established by higher ones: Groups can override
 the default value of an option, and packages can override the value established
 by their containing group.
 
 ##Opts and Defs Files
 
-An `opts` file defines the internal build options, while the a `defs` file
-defines the exported (externally visible) build options.  Both of these file
+An `opts` file defines internal build options, while a `defs` file
+defines exported (externally visible) build options.  Both of these file
 types use the options file format, which allows the specification of the flags
 passed to the compilers and linkers depending on the current platform and
 configuration used.
