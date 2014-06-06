@@ -147,7 +147,7 @@ which the said package depends. A package group `dep` file defines the list of
 package groups on which the original package depends.
 
 The `dep` file format is a line separated text file. Each line contains a
-single entry (a package or a package group), blank line are ignored, and
+single entry (a package or a package group), blank lines are ignored, and
 portions of a line can be commented out using the prefix `#`.
 
 ##Options File Format
