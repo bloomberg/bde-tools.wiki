@@ -30,7 +30,7 @@ For detail documentation, please see the [wiki](wiki/Waf-Build).
 This tool performs a variety of checks intended to foster improved adherence to
 BDE design rules,
 [coding standards](https://github.com/bloomberg/bde/wiki/bdestds.pdf), and
-practices and to detect potential errors. It is built within the clang C++
+practices, and to detect potential errors. It is built within the clang C++
 compiler tool system, and therefore has access to proper syntax and type
 information about the program it is examining, unlike text-based scanning
 tools.
