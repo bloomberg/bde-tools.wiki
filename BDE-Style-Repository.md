@@ -38,7 +38,7 @@ following characteristics:
 #BDE Physical Code Organization
 
 The source code must be organized into 3 hierarchical levels of aggregation (in
-order from the smallest and largest): components, packages, and package groups.
+order from smallest to largest): components, packages, and package groups.
 A package comprises a set of components; a package group comprises a set of
 packages.
 
