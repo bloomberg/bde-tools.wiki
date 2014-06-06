@@ -159,16 +159,16 @@ bottom. Each rule contains a condition to match based on the platform and
 configuration and modifies a variable (representing an option) if that
 condition is met.
 
-More acurately, a rule consists of five fields, which together provide the
+More accurately, a rule consists of five fields, which together provide the
 criteria under which it applies, and the variable name and value it
 contributes. In order, the five fields are:
 
-1.  An optional command that describes how to combines the value with the
+1.  An optional command that describes how to combine the value with the
     accumulated value of the variable produced by the rules that preceded this
     rule.
 
 2.  A wildcard UPLID that defines what range of platforms the option applies
-    to. The wildcard UPLID can be as vague or precise as necessary, may
+    to. The wildcard UPLID can be as vague or precise as necessary, and may
     wildcard any of the six UPLID elements that do not constrain it. Raw
     options that do not match the UPLID of invocation are eliminated from
     contributing to the final option value. A raw option may match all UPLIDS,
@@ -193,7 +193,7 @@ values for the `EXC_CXXFLAGS`, but only if the OS type is `unix`, the platform
 is `SunOS`, the compiler is cc, and if an exception-enabled build was requested
 with the `exc` ufid.
 
-The first three fields of an option rule is described in more detailed in the
+The first three fields of an option rule are described in more detail in the
 three sections below.
 
 Each of `opts`, `defs`, and `cap` files uses a predefined set of variables,
@@ -237,7 +237,7 @@ compiler type is `gcc`, and compiler version is `4.3.2`.  This UPLID identifies
 a platform running Linux (kernel) version 2.6.18, with an X86_64 CPU, using gcc
 version 4.3.2.
 
-If you are unsure the UPLID of a particular platform, a good way to determine
+If you are unsure of the UPLID for a particular platform, a good way to determine
 it is to run `waf configure` on that platform.
 
 A wildcard UPLID allows the use of the wildcard symbol, `*`, as one or more
@@ -246,7 +246,7 @@ be matched.
 
 ###UFID
 
-The third field of an option rule is an UFID.  UFID stands for Unified Flag ID.
+The third field of an option rule is a UFID.  UFID stands for Unified Flag ID.
 It is used to identify the configuration used to build the repo.  It comprises
 one or more flags.  The following flags are permissible:
 
