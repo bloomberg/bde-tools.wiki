@@ -137,7 +137,7 @@ package group `mem` file defines the list of member packages in the package
 group.
 
 The `mem` file format is a line separated text file. Each line contains a
-single entry (a component or a package), blank line are ignored, and portions
+single entry (a component or a package), blank lines are ignored, and portions
 of a line can be commented out using the prefix `#`.
 
 ##Dep File
