@@ -20,7 +20,7 @@
 
 #Introduction
 
-For a repository to be a conforming BDE-Style repository, it must have the
+For a repository to be buildable with the [Waf-Based Build System](http://github.com/bloomberg/bde-tools/wiki/Waf-Build), it must have the
 following characteristics:
 
 * __Must__ follow the
@@ -29,7 +29,7 @@ following characteristics:
 
 * __Must__ provide 2 metadata files, `mem` and `dep`, for each package group or
   package to define the members and dependencies respectively of that package
-  group or package .
+  group or package.
 
 * Can __optionally__ provide 3 metadata files, `opts`, `defs`, and `cap`, to
   define the build options, external build definitions, and build capabilities
@@ -42,9 +42,6 @@ order from smallest to largest): components, packages, and package groups.
 A package comprises a set of components; a package group comprises a set of
 packages.
 
-* A component comprises a header (.h) file, its implementation (.cpp) file, and
-  an associated test driver (.t.cpp) file.
-
 * A package group is a directory physically located at the path
   `<repo_root>/groups/<package_group_name>`.  The package group directory
   contains packages as sub-directories.
@@ -52,6 +49,9 @@ packages.
 * A package is a directory physically located at the path
   `<repo_root>/groups/<package_group_name>/<package_name>`. The package
   directory contains source files associated with its components.
+
+* A component comprises a header (.h) file, its implementation (.cpp) file, and
+  an associated test driver (.t.cpp) file.
 
 For example, suppose that we have a BDE-style repository containing two package
 groups, `gr1` and `gr2`.  `gr1` contains 2 packages `gr1p1` and `gr1p2`, and
@@ -122,7 +122,7 @@ And three types of metadata are optional:
     Define the supported platform and build types.
 
 Each type of metadata should be stored as a file in either the `package`
-subdirectory in a package or the `group` subdirectory in a package group.  A
+sub-directory in a package or the `group` sub-directory in a package group.  A
 metadata file's name should begin with the package or package group to which it
 applies, followed by a `.`, and finally followed by the type of the metadata.
 For example, in the BDE libraries, the `mem` file of the package group `bsl` is
@@ -140,15 +140,23 @@ The `mem` file format is a line separated text file. Each line contains a
 single entry (a component or a package), blank lines are ignored, and portions
 of a line can be commented out using the prefix `#`.
 
-##Dep File
+For example:
+  * the .mem file for the bsl library: [bsl.mem](https://github.com/bloomberg/bde/blob/master/groups/bsl/group/bsl.mem)
+  * the .mem file for the bslma library: [bslma.mem](https://github.com/bloomberg/bde/blob/master/groups/bsl/bslma/package/bslma.mem)
 
-A package `dep` file defines the list of packages in the same package group on
-which the said package depends. A package group `dep` file defines the list of
-package groups on which the original package depends.
+##Dep File
+A `.dep` file describes the allowed dependencies for either a package or package-group. 
+A package-group's `.dep` file describes the other package-groups that components within that
+package-group may depend.  Similarly, a package's `.dep` file describes the other packages within the *same*
+package-group which components within that package may depend.  Note that a package's .dep file should *not* refer to other package-groups, since the dependencies on other package-groups are inherited from the package-group level .dep file.
 
 The `dep` file format is a line separated text file. Each line contains a
 single entry (a package or a package group), blank lines are ignored, and
 portions of a line can be commented out using the prefix `#`.
+
+For example:
+  * the .dep file for the bdl library: [bdl.dep](https://github.com/bloomberg/bde/blob/master/groups/bdl/group/bdl.dep)
+  * the .dep file for the bslma library: [bslma.dep](https://github.com/bloomberg/bde/blob/master/groups/bsl/bslma/package/bslma.dep)
 
 ##Options File Format
 
