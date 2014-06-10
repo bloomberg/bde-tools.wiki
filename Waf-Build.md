@@ -20,18 +20,25 @@
 
 #Introduction
 
-The waf-based build tool supports building BDE-style repositories, including
+The waf-based build system supports building BDE-style repositories, including
 building the package and package-group level libraries, and building and
 running the test drivers.
 
-The build tool is built on top of [waf](https://code.google.com/p/waf/) and
+The build system is built on top of [waf](https://code.google.com/p/waf/) and
 support all of the vanilla waf commands and options, as well as additional
 configuration and build options for working with BDE-style repositories.
 
-For the sake of brevity, BDE's waf-based build tool will be here on referred
+For the sake of brevity, BDE's waf-based build system will be here on referred
 simply as waf.
 
 #Prerequisites
+
+Running waf requires:
+
+* Python 2.6.x - 2.7.x
+
+* `bde-tools/bin/waf` should be the first `waf` command found in the `PATH`
+  environment variable.
 
 For a repository to be usable with waf:
 
@@ -41,8 +48,6 @@ For a repository to be usable with waf:
 * A copy of `bde-tools/extras/wscript` must be located at the root directory of
   the repository.
 
-* `bde-tools/bin/waf` should be the first waf command found in the `PATH`
-  environment variable.
 
 #Supported Platform and Compilers
 
