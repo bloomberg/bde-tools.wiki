@@ -3,7 +3,7 @@
 **Table of Contents**
 
 - [Introduction](#introduction)
-- [Waf-Based Build tool](#waf-based-build-tool)
+- [Waf-Based Build System](#waf-based-build-system)
 - [bde_verify](#bde_verify)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
