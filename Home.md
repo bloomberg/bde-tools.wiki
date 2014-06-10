@@ -4,7 +4,7 @@
 
 - [Introduction](#introduction)
 - [Waf-Based Build System](#waf-based-build-system)
-- [bde_verify](#bde_verify)
+- [Future Plans](#future-plans)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
