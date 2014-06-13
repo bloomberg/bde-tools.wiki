@@ -20,16 +20,17 @@
 
 #Introduction
 
-The waf-based build system supports building BDE-style repositories, including
-building the package and package-group level libraries, and building and
-running the test drivers.
+The waf-based build system supports building BDE-style repositories.  Supported 
+build actions include:
+* Building individual components, packages, or package-groups (libraries)
+* Building and running test drivers.
 
 The build system is built on top of [waf](https://code.google.com/p/waf/) and
-support all of the vanilla waf commands and options, as well as additional
+supports all of the vanilla waf commands and options, as well as additional
 configuration and build options for working with BDE-style repositories.
 
-For the sake of brevity, BDE's waf-based build system will be here on referred
-simply as waf.
+For brevity, we'll refer to BDE's waf-based build system simply as waf 
+going forward.
 
 #Prerequisites
 
@@ -40,10 +41,9 @@ Running waf requires:
 * `bde-tools/bin/waf` should be the first `waf` command found in the `PATH`
   environment variable.
 
-For a repository to be usable with waf:
+For a source-code repository to be built with waf:
 
-* The repository must be a conforming
-  [BDE-Style Repository](BDE-Style-Repository).
+* The source code must be organized as a [BDE-Style Repository](BDE-Style-Repository).
 
 * A copy of `bde-tools/extras/wscript` must be located at the root directory of
   the repository.
@@ -123,9 +123,8 @@ waf --help
 
 ##Configure Command
 
-The first step in building a BDE-Style repository is to use waf to prepares the
-repository for building with a specified build configuration using the
-"configure" command.  This command reads the BDE metadata files to determine
+The first step in building a BDE-Style repository is to configure the build
+by running `waf configure`. This command reads the BDE metadata files to determine
 the source files to build, and the appropriate compiler and linker flags to
 use. This information is cached, so the command only needs to be invoked once
 per build configuration.  This command __must__ be invoked from the root path
@@ -137,10 +136,10 @@ waf configure [-t=(UFID)] [--build-type=(debug|release)] [--abi-bits=(32|64)] [-
 ```
 
 
-Optional parameters:
+### Optional configure parameters:
 
 * `-t`
-    Specify the build option using the [UFID](BDE-Style-Repository#ufid)
+    Specify the build options using a [UFID](BDE-Style-Repository#ufid). 
 
 * `--abi-bits` or `-a`
 
@@ -172,7 +171,7 @@ Optional parameters:
 
     Control whether the build system produces static libraries (`.a` files) or
     shared libraries (`.so` files).  Note that shared library builds are
-    currently not supported on windows.
+    currently **not supported** on windows.
 
 * `--out` or `-o`
 
@@ -181,7 +180,8 @@ Optional parameters:
 
 * `--prefix`
 
-    Set the installation prefix.
+    Set the installation prefix.  This is the path where the `install` command
+    install the headers and built libraries.
 
 * `--msvc_version`
 
@@ -191,13 +191,29 @@ Optional parameters:
     Studio 2012 (msvc 11.0, the default), Visual Studio 2100 (msvc 10.0), or
     Visual Studio 2008 (msvc 9.0).
 
-
 Some environment variables also affect the behavior of the configure command.
 By default, the configure command tries to determine a suitable C and C++
 compiler from the `PATH` environment variable.  You can override the compilers
-used by setting the `C` and `CXX` environment variables. Other environment
+used by setting the `CC` and `CXX` environment variables. Other environment
 variables can be used to add additional preprocessor flags, compiler flags,
 linker flags, and the installation prefix.
+
+### Supported Environment Variables
+* `CC`
+
+    Set the C compiler that will be used instead of the platform defaul, e.g.,
+    CC=/usr/bin/gcc-4.8.1. Note that this environment variable is not
+    applicable when building using Visual Studio on Windows; To select from
+    multiple visual studio compilers installed on the system, use the
+    `--msvc_version` option instead.
+
+* `CXX`
+
+    Set the C++ compiler that will be used instead of the platform default,
+    e.g., CXX=/usr/bin/g++-4.8.1. Note that this environment variable is not
+    applicable when building using Visual Studio on Windows; To select from
+    multiple visual studio compilers installed on the system, use the
+    `--msvc_version` option instead.
 
 * `CFLAGS`
 
@@ -215,25 +231,11 @@ linker flags, and the installation prefix.
 
     Set extra linker options, e.g., "-L/usr/local -lsome-library".
 
-* `CC`
-
-    Set the C compiler that will be used instead of the platform defaul, e.g.,
-    CC=/usr/bin/gcc-4.8.1. Note that this environment variable is not
-    applicable when building using Visual Studio on Windows; To select from
-    multiple visual studio compilers installed on the system, use the
-    `--msvc_version` option instead.
-
-* `CXX`
-
-    Set the C++ compiler that will be used instead of the platform default,
-    e.g., CXX=/usr/bin/g++-4.8.1. Note that this environment variable is not
-    applicable when building using Visual Studio on Windows; To select from
-    multiple visual studio compilers installed on the system, use the
-    `--msvc_version` option instead.
-
 * `PREFIX`
 
     Set the installation prefix to use, if `--prefix` option is not specified.
+    This is the directory where the `install` command will install the 
+    headers and built libraries.
 
 Successful execution of the configure command creates a build output
 sub-directory, named 'build' by default (can be set using the `-o` option),
@@ -292,7 +294,7 @@ Optional parameters:
     choices: `none` (default), `build`, `run`
 
     Control whether to build and run test drivers. Test drivers will not be
-    built if the value is `none`; they will be only  built if the value is
+    built if the value is `none`; they will be only built if the value is
     `build`; they will be built and run if the value is `run`.
 
 * `--test-v`
