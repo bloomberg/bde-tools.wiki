@@ -245,7 +245,9 @@ that will contain any future build artifacts.
 
 There are two ways to specify the build configuration:
 
-* Specify the [UFID](BDE-Style-Repository#ufid) using the `-t` option.
+* Specify the [UFID](BDE-Style-Repository#ufid) using the `-t` option. 
+  For example `-tdbg_exc_mt` indicates a "debug exception-enabled 
+  multi-threading-denabled" build.
 
 * Using the qualified build options, such as `--abi-bits`, `--build-type`,
   `--library-type`. The configuration command will convert these options into a
