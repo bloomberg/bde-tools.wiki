@@ -185,11 +185,12 @@ waf configure [-t=(UFID)] [--build-type=(debug|release)] [--abi-bits=(32|64)] [-
 
 * `--msvc_version`
 
-    choices: msvc 11.0 (default), msvc 10.0, msvc 9.0
+    choices: "msvc 12.0", "msvc 11.0", "msvc 10.0", "msvc 9.0"
 
     For windows only: use either the compiler and linker provided by Visual
-    Studio 2012 (msvc 11.0, the default), Visual Studio 2100 (msvc 10.0), or
-    Visual Studio 2008 (msvc 9.0).
+    Studio 2013 (msvc 12.0),  2012 (msvc 11.0), 2010 (msvc 10.0), or 
+    2008 (msvc 9.0).  Note that by default, waf will select the most recent
+    Visual Studio installation it detects.
 
 Some environment variables also affect the behavior of the configure command.
 By default, the configure command tries to determine a suitable C and C++
