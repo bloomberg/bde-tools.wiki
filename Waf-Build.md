@@ -411,8 +411,8 @@ commands 'msvs' or 'msvs2008'. The 'msvs' command generates a Visual Studio
 2010 solution named project.sln, and 'msvs2008' generates a Visual Studio
 solution named project_2008.sln.
 
-The generated Visual Studio solution still uses waf as the backend for
-compiling and linking, so it simply serve as an alternate interface from
+The generated Visual Studio solution still uses waf as the back-end for
+compiling and linking, so it simply serves as an alternate interface from
 running waf directly on the command line.
 
 #Building on OSX
@@ -422,5 +422,5 @@ Waf can be used to generate a xcode project by running the waf command
 where 'foldername' is the name of root directory of the source repository.
 
 The generated Xcode project still uses waf as the backend for compiling and
-linking, so it simply serve as an alternate interface from running waf directly
+linking, so it simply serves as an alternate interface from running waf directly
 on the command line.
