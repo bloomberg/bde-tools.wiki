@@ -401,6 +401,18 @@ Waf can be used on the windows command prompt in the same way as it can be used
 on Unix platforms.  You can select the version of Visual Studio compiler to use
 at configuration time using the `--msvc_version` option.
 
+An important curiosity is that the Visual Studio command line compiler uses /MT
+by default, which statically links the C Runtime. This is different than the
+IDE, which uses /MD by default (dynamically linking the C Runtime). The two 
+cannot be mixed. Therefore, if you want to ensure that BDE dynamically loads the
+C Runtime, be sure to set your CXXFLAGS environment variable as follows:
+
+```
+set CXXFLAGS=/MD
+waf configure
+waf build
+```
+
 _Important_: You should use a _regular_ command prompt (cmd.exe) instead of the
 command prompt provided by a specific version of Visual Studio, because waf can
 be configured to use a version of Visual Studio different from the one
