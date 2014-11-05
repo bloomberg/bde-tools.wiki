@@ -202,7 +202,7 @@ linker flags, and the installation prefix.
 ### Supported Environment Variables
 * `CC`
 
-    Set the C compiler that will be used instead of the platform defaul, e.g.,
+    Set the C compiler that will be used instead of the platform default, e.g.,
     CC=/usr/bin/gcc-4.8.1. Note that this environment variable is not
     applicable when building using Visual Studio on Windows; To select from
     multiple visual studio compilers installed on the system, use the
