@@ -121,6 +121,8 @@ You can view the list of options available for each command by running:
 waf --help
 ```
 
+For examples of additional build options see [Waf Build Options Examples]
+
 ##Configure Command
 
 The first step in building a BDE-Style repository is to configure the build
