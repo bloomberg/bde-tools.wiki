@@ -81,6 +81,7 @@ To build and run the test drivers, use:
 ```shell
 waf build --test run
 ```
+For examples of additional build examples see [Waf Build Options Examples](https://github.com/bloomberg/bde-tools/wiki/Waf-Build-Options-Examples)
 
 #Waf Commands
 
@@ -120,9 +121,6 @@ You can view the list of options available for each command by running:
 ```shell
 waf --help
 ```
-
-For examples of additional build options see [Waf Build Options Examples]
-
 ##Configure Command
 
 The first step in building a BDE-Style repository is to configure the build
