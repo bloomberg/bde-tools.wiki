@@ -187,7 +187,7 @@ contributes. In order, the five fields are:
 
 4. The name of the variable to which the rule contributes.
 
-5. The value contributed by the raw option. This may be empty.
+5. The value contributed by the rule. This may be empty.
 
 For example, here is a rule that sets the variable `EXC_CXXFLAGS`:
 
