@@ -4,7 +4,6 @@
 
 - [Introduction](#introduction)
 - [Waf-Based Build System](#waf-based-build-system)
-- [bde_verify](#bde_verify)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -27,15 +26,3 @@ This is the tool used to build the
 
 For detail documentation, please see the
 [Waf Build System Wiki](Waf-Build)
-
-##bde_verify
-
-`bde_verify` is a static analysis tool that verifies that source code adheres to the
-[BDE coding standards](https://github.com/bloomberg/bde/wiki/Introduction-to-BDE-Coding-Standards).
-It is built within the clang C++ compiler tool system, and therefore has
-access to proper syntax and type information about the program it is
-examining, unlike text-based scanning tools.
-
-This tool lives under the `bde_verify` sub-directory, and depends on Clang and LLVM. A Makefile is provided to build the tool; see the `README` file in the top-level of the `bde_verify` directory for more details.
-
-For detailed usage information, please see the [bde_verify wiki](bde_verify).
